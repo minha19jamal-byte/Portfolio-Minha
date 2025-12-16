@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Jamal - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background: linear-gradient(135deg, #e0f7fa 0%, #fce4ec 100%);
+            overflow-x: hidden;
+            position: relative;
+            color: #333;
+        }
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: -1;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #00acc1, #d81b60);
+            background-attachment: fixed;
+            background-size: cover;
+            padding: 220px 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 0 0 25px 25px;
+        }
+        .hero-bg h1 {
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
+            color: #fff;
+            animation: subtleFade 1s ease-in;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+        @keyframes subtleFade { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+        @keyframes softPop { 0% { opacity: 0.3; transform: scale(0.99); } 100% { opacity: 1; transform: scale(1); } }
+
+        .project-card {
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            padding: 1.5rem;
+        }
+        .project-card.visible {
+            opacity: 1;
+            animation: softPop 0.6s ease-in forwards;
+            box-shadow: 0 8px 25px rgba(0, 172, 193, 0.15);
+        }
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.04);
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.25);
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 172, 193, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .skill-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+            animation: softPop 0.5s ease forwards;
+        }
+        .skill-item:hover {
+            background: linear-gradient(90deg, #00acc1, #d81b60);
+            color: white;
+            transform: scale(1.08);
+        }
+
+        .btn-glow {
+            background: linear-gradient(90deg, #00acc1, #d81b60);
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            transition: all 0.4s ease;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+        }
+        .btn-glow:hover {
+            transform: scale(1.12);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-link {
+            position: relative;
+            color: #666;
+            font-weight: 500;
+            padding: 0 12px;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: #d81b60;
+            bottom: -8px;
+            left: 0;
+        }
+        .active-nav {
+            color: #00acc1;
+            font-weight: 600;
+        }
+        .active-nav::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: #d81b60;
+            bottom: -8px;
+            left: 0;
+        }
+
+        .profile-img-container {
+            width: 420px;
+            height: 420px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0,172,193,0.4), rgba(216,27,96,0.4));
+            padding: 12px;
+            box-shadow: 0 0 30px rgba(0,172,193,0.5);
+            transition: all 0.6s ease;
+        }
+        .profile-img-container:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(0,172,193,0.7);
+        }
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid rgba(255,255,255,0.9);
+        }
+
+        .fade-pop { opacity: 0; animation: softPop 0.8s ease forwards; }
+        .text-justified { text-align: justify; text-justify: inter-word; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div id="particles-js"></div>
+    <script>
+        particlesJS({
+            "particles": {
+                "number": { "value": 50, "density": { "enable": true, "value_area": 1200 } },
+                "color": { "value": "#00acc1" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3 },
+                "size": { "value": 4 },
+                "move": { "enable": true, "speed": 1 }
+            },
+            "interactivity": { "events": { "onhover": { "enable": false } } }
+        });
+    </script>
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-xl fixed w-full z-50 top-0">
+        <div class="container mx-auto px-8 py-5 flex justify-between items-center">
+            <div class="text-3xl font-bold text-cyan-700">Minha Jamal</div>
+            <div class="space-x-10 text-lg">
+                <a href="#home" class="nav-link hover:text-cyan-700">Home</a>
+                <a href="#about" class="nav-link hover:text-cyan-700">About</a>
+                <a href="#skills" class="nav-link hover:text-cyan-700">Skills</a>
+                <a href="#projects" class="nav-link hover:text-cyan-700">Projects</a>
+                <a href="#contact" class="nav-link hover:text-cyan-700">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white text-center">
+        <div class="container mx-auto px-8">
+            <h1 class="text-6xl md:text-9xl font-bold mb-8">Minha Jamal</h1>
+            <p id="typing-text" class="text-2xl md:text-4xl mb-10 fade-pop"></p>
+            <div class="space-x-6">
+                <a href="#contact" class="btn-glow inline-block">Hire Me</a>
+                <a href="Minha Jamal CV.pdf" download class="btn-glow inline-block bg-white text-cyan-700 border-2 border-cyan-700">
+                    <i class="fas fa-download mr-2"></i> Download CV
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32">
+        <div class="container mx-auto px-8">
+            <h2 class="text-5xl font-bold text-center mb-16 text-cyan-700 fade-pop">About Me</h2>
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="profile-img-container">
+                        <img src="minha.jpg.jpeg" alt="Minha Jamal" class="profile-img">
+                    </div>
+                </div>
+                <div class="md:w-1/2 text-lg leading-relaxed text-gray-700 text-justified">
+                    <p class="mb-6 fade-pop">
+                        I am <strong>Minha Jamal</strong>, a passionate and dedicated Computer Science student with a strong foundation in programming and software development. I enjoy solving real-world problems through code and building efficient, user-friendly applications.
+                    </p>
+                    <p class="fade-pop">
+                        Skilled in C, C++, and Java, I have developed console-based systems like Bank and ATM Management. I am a quick learner, excellent communicator, and thrive in team environments. Always eager to learn new technologies and contribute meaningfully to innovative projects.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="bg-cyan-50 py-32">
+        <div class="container mx-auto px-8">
+            <h2 class="text-5xl font-bold text-center mb-16 text-cyan-700 fade-pop">My Skills</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                <div class="skill-item text-center text-cyan-800 font-semibold">C</div>
+                <div class="skill-item text-center text-cyan-800 font-semibold">C++</div>
+                <div class="skill-item text-center text-cyan-800 font-semibold">Java</div>
+                <div class="skill-item text-center text-cyan-800 font-semibold">Problem-Solving</div>
+                <div class="skill-item text-center text-cyan-800 font-semibold">Teamwork</div>
+                <div class="skill-item text-center text-cyan-800 font-semibold">Communication</div>
+                <div class="skill-item text-center text-cyan-800 font-semibold">Time Management</div>
+                <div class="skill-item text-center text-cyan-800 font-semibold">Creativity & Innovation</div>
+                <div class="skill-item text-center text-cyan-800 font-semibold">Adaptability</div>
+                <div class="skill-item text-center text-cyan-800 font-semibold">Interpersonal Skills</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32">
+        <div class="container mx-auto px-8">
+            <h2 class="text-5xl font-bold text-center mb-16 text-cyan-700 fade-pop">My Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="project-card text-center">
+                    <div class="bg-gradient-to-br from-cyan-500 to-pink-500 h-48 rounded-t-2xl flex items-center justify-center text-white text-6xl">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-cyan-700 mb-4">Bank Management System</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            A console-based banking application built in C++ that allows account creation, deposit, withdrawal, balance inquiry, and transaction history management with file handling for persistent data storage.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project-card text-center">
+                    <div class="bg-gradient-to-br from-cyan-500 to-pink-500 h-48 rounded-t-2xl flex items-center justify-center text-white text-6xl">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-cyan-700 mb-4">ATM Management System</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            A complete ATM simulation in C++ featuring PIN authentication, balance checking, cash withdrawal, deposit, mini-statement, and PIN change functionality with secure user validation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-cyan-50 py-32">
+        <div class="container mx-auto px-8">
+            <h2 class="text-5xl font-bold text-center mb-16 text-cyan-700 fade-pop">Contact Me</h2>
+            <div class="max-w-2xl mx-auto text-center">
+                <div class="bg-white p-12 rounded-3xl shadow-2xl">
+                    <p class="text-xl text-cyan-700 mb-4">Phone: <a href="tel:01760119818" class="hover:text-pink-600">01760119818</a></p>
+                    <p class="text-xl text-cyan-700 mb-8">Email: <a href="mailto:minha19jamal@gmail.com" class="hover:text-pink-600">minha19jamal@gmail.com</a></p>
+                    
+                    <div class="flex justify-center space-x-12 text-4xl mb-10">
+                        <a href="https://www.linkedin.com/in/minha-jamal-804656399" class="text-cyan-700 hover:text-pink-600"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/minha19jamal-byte" class="text-cyan-700 hover:text-pink-600"><i class="fab fa-github"></i></a>
+                        <a href="https://www.facebook.com/share/1G3kkXf8dD/?mibextid=wwXIfr" class="text-cyan-700 hover:text-pink-600"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/minha._.18" class="text-cyan-700 hover:text-pink-600"><i class="fab fa-instagram"></i></a>
+                    </div>
+
+                    <p class="text-gray-600 text-lg">
+                        Feroza Villa, Dovash House, House-5, Lane-2, Road-1<br>
+                        Bosundara K-Block, Halishahar, Chattogram - 4216
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cyan-900 text-white py-10 text-center">
+        <p class="text-lg">&copy; 2025 Minha Jamal. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Typing Effect
+        const typingText = document.getElementById('typing-text');
+        const phrases = ["Computer Science Student", "C/C++/Java Developer", "Problem Solver", "Future Software Engineer"];
+        let i = 0, j = 0, isDeleting = false;
+        function type() {
+            const current = phrases[i];
+            typingText.textContent = current.substring(0, j);
+            if (!isDeleting && j === current.length) {
+                isDeleting = true;
+                setTimeout(type, 1500);
+            } else if (isDeleting && j === 0) {
+                isDeleting = false;
+                i = (i + 1) % phrases.length;
+                setTimeout(type, 500);
+            } else {
+                j += isDeleting ? -1 : 1;
+                setTimeout(type, isDeleting ? 50 : 100);
+            }
+        }
+        type();
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.project-card, .skill-item, .fade-pop').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active Nav Link
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let current = '';
+            sections.forEach(sec => {
+                if (window.scrollY >= sec.offsetTop - 150) {
+                    current = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active-nav');
+                }
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
